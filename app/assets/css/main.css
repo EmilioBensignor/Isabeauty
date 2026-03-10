@@ -1,0 +1,189 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =============================================
+   VARIABLES DE MARCA
+   ============================================= */
+:root {
+  --font-heading: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --color-white: #FAF8F5;
+  --color-blush: #F2D9D9;
+  --color-rose: #D4A0A0;
+  --color-mauve: #B07A7A;
+  --color-plum: #4A2040;
+  --color-champagne: #E8D5B0;
+  --color-gold: #C9A96E;
+  --color-cream: #FDF6EE;
+}
+
+/* =============================================
+   BASE
+   ============================================= */
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-white);
+  color: var(--color-plum);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar personalizada */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-cream);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-rose);
+  border-radius: 3px;
+}
+
+/* =============================================
+   SCROLL ANIMATIONS
+   ============================================= */
+[data-animate] {
+  opacity: 0;
+  transform: translateY(36px);
+  transition: opacity 0.75s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              transform 0.75s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+[data-animate].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+[data-animate="left"] {
+  opacity: 0;
+  transform: translateX(-40px);
+  transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+[data-animate="left"].is-visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+[data-animate="right"] {
+  opacity: 0;
+  transform: translateX(40px);
+  transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+[data-animate="right"].is-visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+[data-animate="scale"] {
+  opacity: 0;
+  transform: scale(0.93);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+[data-animate="scale"].is-visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Delays escalonados */
+[data-delay="100"] { transition-delay: 0.1s; }
+[data-delay="150"] { transition-delay: 0.15s; }
+[data-delay="200"] { transition-delay: 0.2s; }
+[data-delay="250"] { transition-delay: 0.25s; }
+[data-delay="300"] { transition-delay: 0.3s; }
+[data-delay="350"] { transition-delay: 0.35s; }
+[data-delay="400"] { transition-delay: 0.4s; }
+[data-delay="450"] { transition-delay: 0.45s; }
+[data-delay="500"] { transition-delay: 0.5s; }
+
+/* =============================================
+   HERO ANIMATIONS (CSS keyframes, no scroll)
+   ============================================= */
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes heroBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(8px); }
+}
+
+.hero-label {
+  animation: heroFadeUp 0.8s ease forwards;
+  animation-delay: 0.3s;
+  opacity: 0;
+}
+
+.hero-title {
+  animation: heroFadeUp 0.9s ease forwards;
+  animation-delay: 0.55s;
+  opacity: 0;
+}
+
+.hero-subtitle {
+  animation: heroFadeUp 0.8s ease forwards;
+  animation-delay: 0.8s;
+  opacity: 0;
+}
+
+.hero-ctas {
+  animation: heroFadeUp 0.8s ease forwards;
+  animation-delay: 1.05s;
+  opacity: 0;
+}
+
+.hero-scroll-indicator {
+  animation: heroFadeIn 1s ease forwards, heroBounce 2s ease-in-out infinite;
+  animation-delay: 1.5s, 2.5s;
+  opacity: 0;
+}
+
+/* =============================================
+   UTILIDADES CUSTOM
+   ============================================= */
+.btn-primary {
+  @apply inline-flex items-center justify-center px-8 py-3 bg-brand-plum text-brand-white font-body font-medium text-sm tracking-widest uppercase rounded-full transition-all duration-300 hover:bg-brand-gold hover:text-brand-plum;
+}
+
+.btn-outline {
+  @apply inline-flex items-center justify-center px-8 py-3 border border-current font-body font-medium text-sm tracking-widest uppercase rounded-full transition-all duration-300 hover:bg-current hover:text-brand-white;
+}
+
+.btn-outline-white {
+  @apply inline-flex items-center justify-center px-8 py-3 border border-white text-white font-body font-medium text-sm tracking-widest uppercase rounded-full transition-all duration-300 hover:bg-white hover:text-brand-plum;
+}
+
+.section-label {
+  @apply font-body text-xs tracking-[0.25em] uppercase text-brand-mauve;
+}
+
+.section-heading {
+  @apply font-heading text-4xl md:text-5xl font-medium text-brand-plum leading-tight;
+}
+
+.decorative-line {
+  @apply w-16 h-px bg-brand-gold mx-auto mt-4;
+}
